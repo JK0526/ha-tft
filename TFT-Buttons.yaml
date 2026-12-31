@@ -1,0 +1,346 @@
+blueprint:
+  name: TFT｜多按鈕控制
+  description: |-
+    每個自動化可設定 10 組功能。第幾組與 TFT 功能編號無關。
+    例如 AA 55 0A 請填 10。編號 0 停用，功能名稱僅供備註。
+    同一自動化若編號重複，僅執行第一組。不同自動化請避免重複配置同一主題及編號。
+  domain: automation
+  source_url: https://github.com/JK0526/ha-tft/blob/main/TFT-Buttons.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    button_01:
+      name: 按鈕 01
+      collapsed: false
+      input:
+        label_01:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_01:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_01:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_02:
+      name: 按鈕 02
+      collapsed: true
+      input:
+        label_02:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_02:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_02:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_03:
+      name: 按鈕 03
+      collapsed: true
+      input:
+        label_03:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_03:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_03:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_04:
+      name: 按鈕 04
+      collapsed: true
+      input:
+        label_04:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_04:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_04:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_05:
+      name: 按鈕 05
+      collapsed: true
+      input:
+        label_05:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_05:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_05:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_06:
+      name: 按鈕 06
+      collapsed: true
+      input:
+        label_06:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_06:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_06:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_07:
+      name: 按鈕 07
+      collapsed: true
+      input:
+        label_07:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_07:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_07:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_08:
+      name: 按鈕 08
+      collapsed: true
+      input:
+        label_08:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_08:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_08:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_09:
+      name: 按鈕 09
+      collapsed: true
+      input:
+        label_09:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_09:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_09:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    button_10:
+      name: 按鈕 10
+      collapsed: true
+      input:
+        label_10:
+          name: 功能名稱
+          description: 選填，例如客廳主燈。
+          default: ""
+          selector:
+            text: {}
+        code_10:
+          name: 功能編號
+          description: 請填 1～255 的十進位編號，填 0 停用。
+          default: 0
+          selector:
+            number:
+              min: 0
+              max: 255
+              step: 1
+              mode: box
+        actions_10:
+          name: 執行動作
+          default: []
+          selector:
+            action: {}
+    advanced:
+      name: 進階設定
+      collapsed: true
+      input:
+        mqtt_topic:
+          name: MQTT Topic
+          description: 與 Node-RED 發布的主題一致。
+          default: tft/button
+          selector:
+            text: {}
+
+mode: parallel
+max: 10
+triggers:
+  - trigger: mqtt
+    topic: !input mqtt_topic
+variables:
+  code_01: !input code_01
+  code_02: !input code_02
+  code_03: !input code_03
+  code_04: !input code_04
+  code_05: !input code_05
+  code_06: !input code_06
+  code_07: !input code_07
+  code_08: !input code_08
+  code_09: !input code_09
+  code_10: !input code_10
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.payload != '0' and trigger.payload in
+         ([code_01, code_02, code_03, code_04, code_05, code_06, code_07, code_08, code_09, code_10]
+          | map('int') | map('string') | list) }}
+actions:
+  - choose:
+      - alias: 按鈕 01
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_01 | int | string) }}"
+        sequence: !input actions_01
+      - alias: 按鈕 02
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_02 | int | string) }}"
+        sequence: !input actions_02
+      - alias: 按鈕 03
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_03 | int | string) }}"
+        sequence: !input actions_03
+      - alias: 按鈕 04
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_04 | int | string) }}"
+        sequence: !input actions_04
+      - alias: 按鈕 05
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_05 | int | string) }}"
+        sequence: !input actions_05
+      - alias: 按鈕 06
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_06 | int | string) }}"
+        sequence: !input actions_06
+      - alias: 按鈕 07
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_07 | int | string) }}"
+        sequence: !input actions_07
+      - alias: 按鈕 08
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_08 | int | string) }}"
+        sequence: !input actions_08
+      - alias: 按鈕 09
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_09 | int | string) }}"
+        sequence: !input actions_09
+      - alias: 按鈕 10
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.payload == (code_10 | int | string) }}"
+        sequence: !input actions_10

@@ -1,0 +1,214 @@
+[
+    {
+        "id": "49efd54e02cc52e2",
+        "type": "group",
+        "z": "b20590044b500c37",
+        "name": "TFT 對外指令轉 MQTT",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "ddb1acc7d216f28d",
+            "8425dfcf9bc65e03",
+            "1e7e972616d12576",
+            "5fed558688b999fe",
+            "f5ac95caf586da9d",
+            "4f2181bdddf436fb",
+            "91d229605482bf60"
+        ],
+        "x": 54,
+        "y": 79,
+        "w": 772,
+        "h": 202
+    },
+    {
+        "id": "ddb1acc7d216f28d",
+        "type": "function",
+        "z": "b20590044b500c37",
+        "g": "49efd54e02cc52e2",
+        "name": "TFT button 對外指令解析",
+        "func": "// TFT 單筆指令 AA 55 XX\nconst buf = msg.payload;\n\nif (!Buffer.isBuffer(buf) || buf.length !== 3) return null;\n\nconst [h1, h2, button] = buf;\n\nif (h1 !== 0xAA || h2 !== 0x55 || button === 0) return null;\n\n// MQTT 輸出\nmsg.topic = \"tft/button\";\nmsg.payload = button;\n\n// 狀態顯示\nconst hex = button.toString(16).toUpperCase().padStart(2, \"0\");\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `Button ${button}｜AA 55 ${hex}`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 180,
+        "wires": [
+            [
+                "f5ac95caf586da9d"
+            ]
+        ]
+    },
+    {
+        "id": "8425dfcf9bc65e03",
+        "type": "inject",
+        "z": "b20590044b500c37",
+        "g": "49efd54e02cc52e2",
+        "name": "按鈕 1｜AA 55 01",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[170,85,1]",
+        "payloadType": "bin",
+        "x": 190,
+        "y": 120,
+        "wires": [
+            [
+                "ddb1acc7d216f28d"
+            ]
+        ]
+    },
+    {
+        "id": "1e7e972616d12576",
+        "type": "inject",
+        "z": "b20590044b500c37",
+        "g": "49efd54e02cc52e2",
+        "name": "按鈕 10｜AA 55 0A",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[170,85,10]",
+        "payloadType": "bin",
+        "x": 190,
+        "y": 180,
+        "wires": [
+            [
+                "ddb1acc7d216f28d"
+            ]
+        ]
+    },
+    {
+        "id": "5fed558688b999fe",
+        "type": "inject",
+        "z": "b20590044b500c37",
+        "g": "49efd54e02cc52e2",
+        "name": "按鈕 255｜AA 55 FF",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[170,85,255]",
+        "payloadType": "bin",
+        "x": 190,
+        "y": 240,
+        "wires": [
+            [
+                "ddb1acc7d216f28d"
+            ]
+        ]
+    },
+    {
+        "id": "f5ac95caf586da9d",
+        "type": "mqtt out",
+        "z": "b20590044b500c37",
+        "g": "49efd54e02cc52e2",
+        "name": "mqtt://core-mosquitto",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "c7d705dc9111d628",
+        "x": 700,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "4f2181bdddf436fb",
+        "type": "mqtt in",
+        "z": "b20590044b500c37",
+        "g": "49efd54e02cc52e2",
+        "name": "",
+        "topic": "tft/button",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "c7d705dc9111d628",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 500,
+        "y": 240,
+        "wires": [
+            [
+                "91d229605482bf60"
+            ]
+        ]
+    },
+    {
+        "id": "91d229605482bf60",
+        "type": "debug",
+        "z": "b20590044b500c37",
+        "g": "49efd54e02cc52e2",
+        "name": "MQTT 訂閱",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 625,
+        "y": 240,
+        "wires": [],
+        "l": false
+    },
+    {
+        "id": "c7d705dc9111d628",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
